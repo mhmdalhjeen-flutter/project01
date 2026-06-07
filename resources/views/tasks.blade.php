@@ -38,8 +38,12 @@
                             <!-- Task Name -->
                             <div class="mb-3">
                                 <label for="task-name" class="form-label">Task</label>
-                                <input type="text" name="name" id="task-name" class="form-control" value="">
+                                <input type="text" name="name" id="task-name"
+                                    class="form-control @error('name') is-invalid @enderror "value="">
                             </div>
+                            @error('name')
+                                <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
 
                             <!-- Add Task Button -->
                             <div>
@@ -48,56 +52,64 @@
                                 </button>
                             </div>
                         </form>
+                        {{-- @if ($errors->any())
+                            <div class="alert-dandet">
+                                <ul>
+                                    @foreach ($errorrs->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif --}}
+
                     </div>
-                @endif
 
-            </div>
+                    <!-- Current Tasks -->
+                    <div class="card mt-4">
+                        <div class="card-header">
+                            Current Tasks
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Task</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
 
-            <!-- Current Tasks -->
-            <div class="card mt-4">
-                <div class="card-header">
-                    Current Tasks
-                </div>
-                <div class="card-body">
-                    <table class="table table-striped">
-                        <thead>
-                            <tr>
-                                <th>Task</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                                    @foreach ($tasks as $task)
+                                        <tr>
+                                            <td> {{ $task->name }} </td>
+                                            <td>
 
-                            @foreach ($tasks as $task)
-                                <tr>
-                                    <td> {{ $task->name }} </td>
-                                    <td>
+                                                <form action="/delete/{{ $task->id }}" method="POST">
+                                                    </d-inline>
+                                                    @csrf
+                                                    <button type="submit" class="btn btn-danger">
+                                                        <i class="fa fa-trash me-2"></i>Delete
+                                                    </button>
+                                                </form>
+                                                <form action="/edit/{{ $task->id }}" method="POST">
+                                                    @csrf
+                                                    <button type="submit" class="btn btn-info">
+                                                        <i class="fa fa-info me-2"></i>
+                                                        Edit
+                                                    </button>
 
-                                        <form action="/delete/{{ $task->id }}" method="POST">
-                                            </d-inline>
-                                            @csrf
-                                            <button type="submit" class="btn btn-danger">
-                                                <i class="fa fa-trash me-2"></i>Delete
-                                            </button>
-                                        </form>
-                                        <form action="/edit/{{ $task->id }}" method="POST">
-                                            @csrf
-                                            <button type="submit" class="btn btn-info">
-                                                <i class="fa fa-info me-2"></i>
-                                                Edit
-                                            </button>
+                                                </form>
 
-                                        </form>
-
-                                    </td>
-                                </tr>
-                            @endforeach
+                                            </td>
+                                        </tr>
+                                    @endforeach
 
 
-                        </tbody>
-                    </table>
-                </div>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
             </div>
         </div>
-    </div>
-@endsection
+        @endif
+    @endsection

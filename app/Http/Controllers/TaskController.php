@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Models\Task;
+
 class TaskController extends Controller
 {
     public function index(){
@@ -11,21 +13,23 @@ class TaskController extends Controller
         return view('tasks',compact('tasks'));
     }
 
-    public function create(){
-        $task_name = $_POST['name'];
-
-        DB::table('tasks')->insert([
-            'name' => $task_name
+    public function create( Request $request){
+        $validated = $request -> validate([
+            'name' => 'required|max:10'
         ]);
 
+        $task_name = $request -> name;
+
+       // DB::table('tasks')->insert(['name' => $task_name ]);
+        $task =Task::all();
         return redirect()->back();
         }
         public function destory($id){
-
-        DB::table('tasks')
-            ->where('id', $id)
-            ->delete();
-
+        $task_name = $_POST['name'];
+       // DB::table('tasks')->where('id', $id)->delete();
+        $task = new Task;
+        $task->name = $task_name;
+        $task->save();
         return redirect('/tasks');
 
     }
